@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Органайзер на неделю</title>
+
+  <meta name="description" content="Недельный органайзер с задачами по дням и категориям — анализ, орг. часть, текущие." />
+  <meta name="theme-color" content="#2563eb" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="wrap">
+  <div class="sheet">
+
+    <!-- Верхняя панель -->
+    <div class="top">
+      <div class="title">
+        <span class="logoDot"></span>
+        <span>Органайзер на неделю 🌈</span>
+      </div>
+
+      <div class="meta">
+        <!-- Профили -->
+        <div class="chip">
+          <span class="label">Профиль</span>
+          <select id="profileSelect"></select>
+          <button class="chipBtn" type="button" onclick="addProfile()">＋</button>
+          <button class="chipBtn chipBtn--danger" type="button" onclick="deleteProfile()">🗑</button>
+        </div>
+
+        <!-- Месяц / год -->
+        <div class="chip">
+          <span class="label">Месяц</span>
+          <select id="monthSelect"></select>
+        </div>
+        <div class="chip">
+          <span class="label">Год</span>
+          <select id="yearSelect"></select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Информация о неделе -->
+    <section class="weekBar" aria-label="Неделя">
+      <div class="weekHead">
+        <div class="weekTitleMain">
+          <span class="range" id="weekTitleRange">Неделя</span>
+          <span class="sub" id="weekTitleSub">Выбери режим и планируй по дням</span>
+        </div>
+        <div class="weekControls">
+          <button class="arrowBtn" type="button" title="Предыдущая неделя" onclick="prevWeek()">←</button>
+          <button class="arrowBtn" type="button" title="Сегодня" onclick="goToToday()">◎</button>
+          <button class="arrowBtn" type="button" title="Следующая неделя" onclick="nextWeek()">→</button>
+        </div>
+      </div>
+
+      <div class="noteRow">
+        <div><strong>Подсказка:</strong> категории слева, дни сверху. Внутри каждой ячейки — свой скролл.</div>
+        <div class="filterBlock">
+          <label class="filterLabel">
+            <input type="checkbox" id="showOnlyActive">
+            <span>Только невыполненные</span>
+          </label>
+          <div class="toggle" aria-label="Вид">
+            <button class="pill" id="mode7" type="button" onclick="setViewMode(7)">7 дней</button>
+            <button class="pill" id="mode3" type="button" onclick="setViewMode(3)">3 дня (фокус на сегодня)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Доска -->
+    <div class="boardWrap">
+      <div class="board" id="board"></div>
+    </div>
+
+    <!-- Низ -->
+    <div class="appControls">
+      <button class="resetBtn" type="button" onclick="resetAll()">🗑 Сбросить всё (только текущий профиль)</button>
+    </div>
+
+    <div class="hint">
+      ✅ Задачи сохраняются по каждой дате, категории и профилю прямо в браузере (localStorage).
+    </div>
+
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
